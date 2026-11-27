@@ -286,7 +286,7 @@ other items directly linked as subjects of authored articles. Each item appears
 once; contextual reading alone does not automatically feature every related item. These sit outside
 the catalogue results and do not change its search, sorting or result counts.
 The source-only index does not show this feature. The collection information
-section links directly to the existing ontology and Rapa Nui concepts articles,
+cards link directly to the existing ontology and Rapa Nui concepts articles,
 with Spanish prose identified from the English interface.
 
 `contextualArticles` maps article IDs to explicit item IDs. It supplies broader
@@ -303,3 +303,12 @@ reports. The `found_at` label reads Recorded at / Registrado en; the underlying
 predicate and source wording remain intact, distinct from making, removal or
 current location. The San Pedro Nolasco record uses Ivi tupuna as its editorial
 name, with its authored account first; this adds no cultural-authority protocol.
+
+## Actor-mapping resource
+
+Both language routes show the supplied Spanish process and relationship diagrams
+above the explanatory text. They are registered site assets, rendered responsively
+without cropping, with links to the original full-size images. Expandable Spanish
+text descriptions preserve the diagram labels and relationships for screen readers
+and small screens. These are reference diagrams, not structured restitution-case
+data or assignments of authority.

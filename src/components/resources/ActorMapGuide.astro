@@ -1,12 +1,54 @@
 ---
+import { Image } from "astro:assets";
+import { siteImages } from "../../assets/site-images";
 import { Content as ParticipantMapContent } from "../../content/participant-map.es.md";
 ---
 
 <article class="actor-map-document" lang="es-CL">
+  <h1>Mapeo de actores</h1>
+  <p>Dos diagramas para explorar los actores y las relaciones posibles en un proceso de restitución. Son esquemas de referencia, no una secuencia obligatoria ni una asignación de autoridad para un caso particular.</p>
+  <figure>
+    <a href={siteImages["participant-map-process"].src}>
+      <Image src={siteImages["participant-map-process"]} alt="Mapa del proceso de restitución: tenedores, solicitantes, actores que intervienen y entidades en Rapa Nui. Descripción textual a continuación." widths={[640, 1280, 1920]} sizes="(max-width: 800px) 100vw, 90vw" format="png" />
+    </a>
+    <figcaption><a href={siteImages["participant-map-process"].src}>Abrir el mapa del proceso en tamaño completo</a></figcaption>
+  </figure>
+  <details>
+    <summary>Descripción del mapa del proceso</summary>
+    <p>El proceso de restitución ocupa el centro. A la izquierda están los actores tenedores o retenedores, quienes entregan, a escala nacional o internacional. A la derecha están los actores solicitantes, quienes reciben, vinculados al pueblo rapa nui. El diálogo y la negociación conectan ambos lados. Debajo aparecen los actores que intervienen.</p>
+    <h3>Tenedores o retenedores</h3>
+    <ul><li>Museos: por ejemplo, el Museo Británico, tenedor de Hoa Haka Nana Ia.</li><li>Colecciones privadas.</li><li>Congregaciones religiosas: por ejemplo, la Congregación de los Sagrados Corazones, tenedora histórica de varias tablillas rongo rongo.</li><li>Gobiernos.</li><li>Universidades o centros de investigación.</li><li>Personas.</li></ul>
+    <h3>Actores políticos e institucionales</h3>
+    <p>Parlamentos, comisiones bilaterales y entidades del Estado: Ministerio de las Culturas, las Artes y el Patrimonio; Secretaría Técnica del Patrimonio; Servicio Nacional de Aduanas; Servicio de Salud, entre otras.</p>
+    <h3>Actores facilitadores o mediadores</h3>
+    <p>Estado de Chile, a través de cancillería, ministerios o embajadas; Secretaría Técnica del Patrimonio; organismos internacionales, como UNESCO e ICOM; Comisión Asesora de Monumentos Nacionales Rapa Nui; ONG; intermediarios individuales; e instrumentos como memorandos de entendimiento entre instituciones. El diagrama menciona el acordado entre CODEIPA y el Museo Británico tras la solicitud de 2018.</p>
+    <h3>Entidades en Rapa Nui</h3>
+    <p>El esquema enumera entidades que pueden recibir o actuar en representación:</p>
+    <ul><li>Mau Hatu: Consejo de Ancianos.</li><li>CODEIPA: Comisión de Desarrollo de Isla de Pascua.</li><li>MAPSE: Museo Antropológico Padre Sebastián Englert.</li><li>STP: Secretaría Técnica de Patrimonio.</li><li>CAM Rapa Nui: Comisión Asesora de Monumentos Nacionales Rapa Nui.</li><li>Otras organizaciones.</li><li>Un clan o familia determinada.</li><li>Una persona.</li></ul>
+    <h3>Estructura interna referencial</h3>
+    <ul><li>Autoridad tradicional o comunitaria.</li><li>Representación legal.</li><li>Equipo técnico: asesoría y documentación.</li><li>Espacios culturales y ceremoniales: por ejemplo, marae y espacios familiares.</li><li>Otras áreas, según la entidad.</li></ul>
+  </details>
+  <figure>
+    <a href={siteImages["participant-map-relationships"].src}>
+      <Image src={siteImages["participant-map-relationships"]} alt="Relaciones alrededor del objeto o ancestro a restituir: tenedores, solicitantes, mediadores y técnicos y políticos. Descripción textual a continuación." widths={[540, 1080]} sizes="(max-width: 800px) 100vw, 80vw" format="png" />
+    </a>
+    <figcaption><a href={siteImages["participant-map-relationships"].src}>Abrir el esquema de relaciones en tamaño completo</a></figcaption>
+  </figure>
+  <details>
+    <summary>Descripción del esquema de relaciones</summary>
+    <p>En el centro aparece «Objeto o Ancestro — A restituir». Arriba, los tenedores retienen la posesión, con una flecha hacia el centro. Abajo, los solicitantes activan el proceso y reclaman, también con una flecha hacia el centro. A la izquierda, los mediadores actúan de puente, con una flecha bidireccional rotulada «Median». A la derecha, los técnicos y políticos se vinculan al centro mediante una flecha bidireccional rotulada «Deciden».</p>
+  </details>
   <ParticipantMapContent />
 </article>
 
 <style>
+  figure { margin: 2rem 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: .75rem; }
+  details { padding: 1rem; border: 1px solid var(--rule); }
+  summary { cursor: pointer; font-weight: 600; }
+  li { margin-block: .5rem; }
+
   :global(.actor-map-document h1) {
     max-width: 10ch;
     margin: 0 0 clamp(4rem, 8vw, 8rem);

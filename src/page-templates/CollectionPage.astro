@@ -66,9 +66,18 @@ const clientItems = items.map(({ image, details, ...item }) => ({ ...item, hasIm
       <div class="load-more" data-catalogue-controls hidden><p class="auto-loading-note" data-auto-loading hidden>{c.autoLoading}</p><p data-shown></p><button type="button" class="button" data-more hidden>{c.more} <span aria-hidden="true">↓</span></button></div>
       <noscript><p>{c.noScript}</p></noscript>
     </section>
-    <section class="container section" id="more-information"><h2 class="eyebrow">{copy.passage12}</h2><div class="info-grid"><article class="info-card coral"><h3>{copy.passage13}</h3><p><Fragment set:html={copy.passage14} /></p></article><article class="info-card"><h3>{copy.passage15}</h3><p><Fragment set:html={copy.passage16} /></p></article></div>
-      <p><a href={publicRecordPath("articles", "ontologia-mosa", locale)}>{locale === "en" ? "How MoSA approaches the collection (Spanish)" : "Otra forma de pensar los ancestros y artefactos robados"}</a></p>
-      <p><a href={publicRecordPath("articles", "conceptos-rapa-nui", locale)}>{locale === "en" ? "Rapa Nui concepts (Spanish)" : "Conceptos rapa nui"}</a></p>
+    <section class="container section" id="more-information">
+      <h2 class="eyebrow">{copy.passage12}</h2>
+      <div class="info-grid">
+        <article class="info-card coral">
+          <h3>{copy.passage13}</h3><p><Fragment set:html={copy.passage14} /></p>
+          <a href={publicRecordPath("articles", "ontologia-mosa", locale)}>{locale === "en" ? "Read about our approach (Spanish)" : "Conoce nuestro enfoque"} →</a>
+        </article>
+        <article class="info-card">
+          <h3>{copy.passage15}</h3><p><Fragment set:html={copy.passage16} /></p>
+          <a href={publicRecordPath("articles", "conceptos-rapa-nui", locale)}>{locale === "en" ? "Explore Rapa Nui concepts (Spanish)" : "Explora los conceptos rapa nui"} →</a>
+        </article>
+      </div>
     </section>
     <script type="application/json" id="catalogue-data" set:html={JSON.stringify(clientItems).replaceAll("<", "\\u003c")} is:inline />
   </div>

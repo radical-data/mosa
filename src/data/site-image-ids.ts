@@ -8,6 +8,8 @@ export const siteImageIds = [
   "logo-dark",
   "logo-light",
   "mahute",
+  "participant-map-process",
+  "participant-map-relationships",
   "rapa-nui-absence",
   "rongorongo",
   "wooden-figure",

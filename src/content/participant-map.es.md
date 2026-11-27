@@ -1,5 +1,3 @@
-# Mapeo de actores
-
 ## ¿Qué es un mapeo de actores?
 
 Un mapeo de actores es una forma de representar quiénes intervienen en un proceso —en este caso, en la restitución— y qué tipo de relación mantienen entre sí. No describe una secuencia obligatoria de pasos, sino una red: posiciones que pueden ocuparse de distintas maneras según el caso, y vínculos que pueden activarse desde cualquiera de sus puntos. Su utilidad no está en simplificar la realidad, sino en volver visibles relaciones que de otro modo permanecen implícitas: quién tiene, quién reclama, quién media, quién decide.
@@ -26,11 +24,11 @@ La configuración de esta red dependerá de cada caso: de quién inicia el proce
 
 ### 1. Actores tenedores o retenedores
 
-Quienes tienen o retienen bajo su posesión aquello que podría ser objeto de restitución, sin que ello implique necesariamente legitimidad o compromiso de cuidado. Ejemplos: museos (el Museo Británico, tenedor de Hoa Haka nana ia), colecciones privadas, congregaciones religiosas (la Congregación de los Sagrados Corazones, tenedora histórica de varias tablillas *rongo rongo*), gobiernos extranjeros, universidades o centros de investigación.
+Quienes tienen o retienen bajo su posesión aquello que podría ser objeto de restitución, sin que ello implique necesariamente legitimidad o compromiso de cuidado. Ejemplos: museos (el Museo Británico, tenedor de Hoa Haka Nana Ia), colecciones privadas, congregaciones religiosas (la Congregación de los Sagrados Corazones, tenedora histórica de varias tablillas *rongo rongo*), gobiernos extranjeros, universidades o centros de investigación.
 
 ### 2. Actores solicitantes o reclamantes
 
-Quienes mantienen una relación directa con aquello que se busca restituir y activan o legitiman el proceso. Ejemplos: el pueblo rapa nui en su conjunto, un clan o familia determinada, el Consejo de Ancianos (Te Mau Hatu), la Comisión de Desarrollo de Isla de Pascua (CODEIPA, que en 2018 solicitó formalmente la restitución de Hoa Haka nana ia y del moai Hava).
+Quienes mantienen una relación directa con aquello que se busca restituir y activan o legitiman el proceso. Ejemplos: el pueblo rapa nui en su conjunto, un clan o familia determinada, el Consejo de Ancianos (Te Mau Hatu), la Comisión de Desarrollo de Isla de Pascua (CODEIPA, que en 2018 solicitó formalmente la restitución de Hoa Haka Nana Ia y del moai Hava).
 
 ### 3. Actores facilitadores o mediadores
 
