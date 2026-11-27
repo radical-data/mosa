@@ -11,7 +11,14 @@
       "objectId": "san-pedro-nolasco-cranium",
       "predicate": "described_as",
       "value": "Hubo acercamiento y promesas de devolución que no se han concretado.",
-      "locator": "Comentario"
+      "locator": "Comentario — Paula Rossetti"
+    },
+    {
+      "id": "ancestors-as-subjects",
+      "objectId": "san-pedro-nolasco-cranium",
+      "predicate": "described_as",
+      "value": "Sin embargo, creemos que no son solo huesos de los ancestros, sino que son los ancestros, y como tales, sujetos y no simplemente objetos.",
+      "locator": "Ivi tupuna — Paula Rossetti, Leo Pakarati y Ana María Arredondo, primer párrafo"
     }
   ],
   "images": []
