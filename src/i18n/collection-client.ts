@@ -99,11 +99,6 @@ if (root && controls && controls.length > 0 && results && data) {
       const checkbox = filterControls.find((control) => control.dataset.filter === key);
       if (checkbox instanceof HTMLInputElement) checkbox.checked = state[key];
     }
-    const relevanceOption = root.querySelector<HTMLOptionElement>("[data-relevance-option]");
-    if (relevanceOption) {
-      relevanceOption.hidden = !state.q.trim();
-      relevanceOption.disabled = !state.q.trim();
-    }
     for (const link of scopeLinks) {
       const active = link.dataset.scope === state.scope;
       link.setAttribute("aria-current", active ? "page" : "false");

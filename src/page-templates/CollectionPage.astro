@@ -1,6 +1,5 @@
 ---
 import CatalogueCard from "../components/CatalogueCard.astro";
-import FeaturedItems from "../components/FeaturedItems.astro";
 import { getCopy } from "../content/content";
 import { catalogueHolders, catalogueItems } from "../data/catalogue";
 import { messages } from "../i18n/catalogues";
@@ -13,7 +12,8 @@ const c = getCopy("catalogue", locale);
 const copy = getCopy("collection", locale);
 const t = messages(locale);
 const kinds: Record<string, string> = { webpage: t.sourceKindWebpage, publication: t.sourceKindPublication, photograph: t.sourceKindPhotograph, artwork: t.sourceKindArtwork, correspondence: t.sourceKindCorrespondence, audiovisual: t.sourceKindAudiovisual, other: t.sourceKindOther };
-const items = [...catalogueItems].sort((a,b) => a.title.localeCompare(b.title, locale) || a.key.localeCompare(b.key, locale));
+const collator = new Intl.Collator(locale, { sensitivity: "base" });
+const items = [...catalogueItems].sort((a,b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER) || collator.compare(a.title, b.title) || a.key.localeCompare(b.key, locale));
 const groupedPhotos = items.filter(item => item.galleryOnly).length;
 const counts = { all: items.length - groupedPhotos, objects: items.filter(item => item.section === "objects").length, sources: items.filter(item => item.section === "sources" && !item.galleryOnly).length };
 const usedKinds = [...new Set(items.filter(item => item.section === "sources").map(item => item.kind))];
@@ -30,7 +30,6 @@ const clientItems = items.map(({ image, details, ...item }) => ({ ...item, hasIm
       <p class="intro-text">{c.intro}</p>
       <a class="text-link intro-link" href="#more-information">{c.moreInformation} <span aria-hidden="true">↗</span></a>
     </header>
-    {defaultScope === "all" && <FeaturedItems locale={locale} />}
     <section class="container catalogue-section" aria-label={c.scope}>
       <div class="catalogue-navigation">
         <nav class="scope-nav" aria-label={c.scope}>
@@ -44,7 +43,7 @@ const clientItems = items.map(({ image, details, ...item }) => ({ ...item, hasIm
       <div class="catalogue-controls" data-catalogue-controls hidden>
         <div class="search-row">
           <label class="catalogue-search">{c.search}<div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" data-filter="q" placeholder={c.placeholder} autocomplete="off" /></div></label>
-          <label class="sort-control">{c.sort}<select data-filter="sort"><option value="relevance" data-relevance-option hidden disabled>{c.relevance}</option><option value="name" selected>{c.name}</option><option value="name-desc">{c.nameDesc}</option></select></label>
+          <label class="sort-control">{c.sort}<select data-filter="sort"><option value="relevance" selected>{c.relevance}</option><option value="name">{c.name}</option><option value="name-desc">{c.nameDesc}</option></select></label>
         </div>
         <div class="catalogue-filters">
           <div class="shared-filters">

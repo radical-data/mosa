@@ -40,7 +40,7 @@ const item = (
 describe("catalogue browsing", () => {
   it("treats whitespace-only input as an empty search without changing the typed value", () => {
     const typed = { ...state(), q: "   " };
-    expect(effectiveCatalogueSort(typed)).toBe("name");
+    expect(effectiveCatalogueSort(typed)).toBe("relevance");
     expect(matchCatalogues([item("objects/a", "A", "objects")], typed).counts.all).toBe(1);
     expect(catalogueParameters(typed).has("q")).toBe(false);
     expect(typed.q).toBe("   ");
@@ -164,9 +164,25 @@ describe("catalogue browsing", () => {
       "sources/direct",
       "objects/tidal",
     ]);
-    expect(effectiveCatalogueSort(state())).toBe("name");
+    expect(effectiveCatalogueSort(state())).toBe("relevance");
     expect(effectiveCatalogueSort(state("q=tidal"))).toBe("relevance");
     expect(effectiveCatalogueSort(state("q=tidal&sort=name"))).toBe("name");
+  });
+
+  it("features items in the existing results while preserving query and alphabetical ordering", () => {
+    const items = [
+      { ...item("objects/z", "Zebra", "objects", "tidal"), featuredOrder: 0 },
+      { ...item("objects/b", "Bravo", "objects", "tidal"), featuredOrder: 1 },
+      item("objects/a", "Alpha", "objects", "tidal"),
+      item("objects/t", "Tidal", "objects"),
+    ];
+    const ids = (query = "") => matchCatalogues(items, state(query)).items.map((item) => item.id);
+    expect(ids()).toEqual(["z", "b", "a", "t"]);
+    expect(ids("q=tidal")).toEqual(["t", "z", "b", "a"]);
+    expect(ids("sort=name")).toEqual(["a", "b", "t", "z"]);
+    expect(ids("sort=name-desc")).toEqual(["z", "t", "b", "a"]);
+    expect(ids("q=alpha")).toEqual(["a"]);
+    expect(matchCatalogues(items, state()).counts.objects).toBe(4);
   });
 
   it("filters countries through the same institution and leaves unknown countries unassigned", () => {

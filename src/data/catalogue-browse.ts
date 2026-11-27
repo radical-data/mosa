@@ -49,6 +49,7 @@ export interface CatalogueItem {
   topics: string[];
   sourceCount: number;
   galleryOnly?: boolean;
+  featuredOrder?: number;
   objectFacets?: ObjectFacets[];
   documentFacets?: DocumentFacets[];
 }
@@ -378,7 +379,7 @@ function relevance(item: CatalogueBrowseItem, query: string): number {
 }
 
 export function effectiveCatalogueSort(state: BrowseState): "relevance" | "name" | "name-desc" {
-  return state.sort === "auto" ? (state.q.trim() ? "relevance" : "name") : state.sort;
+  return state.sort === "auto" ? "relevance" : state.sort;
 }
 
 function objectFacetsFor(item: CatalogueBrowseItem): ObjectFacets[] {
@@ -447,6 +448,9 @@ export function matchCatalogues<T extends CatalogueBrowseItem>(
     if (sort === "relevance") {
       const score = relevance(b, state.q.trim()) - relevance(a, state.q.trim());
       if (score) return score;
+      const featured =
+        (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER);
+      if (featured) return featured;
     }
     const name = collator.compare(a.title, b.title);
     if (name) return sort === "name-desc" ? -name : name;

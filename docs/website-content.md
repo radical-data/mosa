@@ -103,11 +103,11 @@ compact text rather than a large placeholder; list rows keep small thumbnails.
 Image captions, credits and rights remain on detail pages and in text search.
 
 Search covers public claims, source metadata, related record titles and image
-metadata, excluding notes and preservation captures. With no query the order
-control displays Name A–Z. Starting a search selects Relevance unless the visitor
-has explicitly chosen alphabetical order. Title and direct matches rank ahead of
-related-record matches; ties use alphabetical order. Relevance is unavailable
-without a query. Source counts describe documentation
+metadata, excluding notes and preservation captures. Relevance is the default
+order, with featured items first and the remainder alphabetical when browsing.
+For searches, title and direct matches rank ahead of related-record matches;
+featured order breaks ties, followed by alphabetical order. Visitors can explicitly
+choose alphabetical order in either direction. Source counts describe documentation
 coverage, not importance, and do not affect ordering.
 
 All three scopes share the same always-visible filters and retain selections when
@@ -283,9 +283,10 @@ capture and use that preference.
 The Collection opens with the ordered item/article pairs from
 `featuredItems` in `src/content/collection-presentation.json`, followed by any
 other items directly linked as subjects of authored articles. Each item appears
-once; contextual reading alone does not automatically feature every related item. These sit outside
-the catalogue results and do not change its search, sorting or result counts.
-The source-only index does not show this feature. The collection information
+once within the existing catalogue results under the default Relevance order;
+contextual reading alone does not automatically feature every related item.
+Featured items obey the same filters and contribute once to result counts.
+The source-only index has no featured items. The collection information
 cards link directly to the existing ontology and Rapa Nui concepts articles,
 with Spanish prose identified from the English interface.
 
