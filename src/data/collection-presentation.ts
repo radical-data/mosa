@@ -4,6 +4,8 @@ export interface CollectionPresentationLeadImage {
 }
 
 export interface CollectionPresentationConfig {
+  contextualArticles?: Record<string, string[]>;
+  featuredItems?: { objectId: string; articleId: string }[];
   leadImages?: Record<string, CollectionPresentationLeadImage>;
   galleryOnlySourceIds?: string[];
 }
@@ -55,4 +57,40 @@ export function resolveCollectionPresentation<TImage extends PresentationImage>(
   }
 
   return { imagesByObjectId };
+}
+
+/** Editorial reading links do not classify items or transfer article claims. */
+export function validateEditorialPresentation(
+  config: CollectionPresentationConfig,
+  objectIds: readonly string[],
+  articleIds: readonly string[],
+) {
+  const objects = new Set(objectIds);
+  const articles = new Set(articleIds);
+  const check = (objectId: string, articleId: string) => {
+    if (!objects.has(objectId)) throw new Error(`Unknown presentation item: ${objectId}`);
+    if (!articles.has(articleId)) throw new Error(`Unknown presentation article: ${articleId}`);
+  };
+  for (const [articleId, ids] of Object.entries(config.contextualArticles ?? {})) {
+    if (!articles.has(articleId)) throw new Error(`Unknown presentation article: ${articleId}`);
+    for (const id of ids) check(id, articleId);
+  }
+  for (const entry of config.featuredItems ?? []) check(entry.objectId, entry.articleId);
+}
+
+/** Keep the chosen opening order, then include every directly authored item. */
+export function selectFeaturedItems(
+  selected: { objectId: string; articleId: string }[],
+  articles: { id: string; subjects?: { type: string; id: string }[] }[],
+) {
+  const result = [...selected];
+  const seen = new Set(result.map((entry) => entry.objectId));
+  for (const article of [...articles].sort((a, b) => a.id.localeCompare(b.id))) {
+    for (const subject of article.subjects ?? []) {
+      if (subject.type !== "object" || seen.has(subject.id)) continue;
+      result.push({ objectId: subject.id, articleId: article.id });
+      seen.add(subject.id);
+    }
+  }
+  return result;
 }

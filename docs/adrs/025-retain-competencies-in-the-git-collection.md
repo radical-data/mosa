@@ -16,8 +16,8 @@ former database model or its maintenance burden.
 
 Keep the earlier ADRs' useful intent within the static, Git-backed application:
 
-- After foregrounded perspectives and images, show origin/findspot and reported
-  holding/location, then article previews before the full source accounts. Derive
+- Begin with authored article previews, then foregrounded perspectives and images,
+  source-reported places and holding/location, and full source accounts. Derive
   groups from existing claims, keep predicate distinctions and omit empty groups.
   Unsupported provenance and restitution sections remain absent. This adapts
   ADR 011's ordering and requirement to show empty tiers.

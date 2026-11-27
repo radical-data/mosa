@@ -200,8 +200,8 @@ if (root && controls && controls.length > 0 && results && data) {
             : `Ver ${alternativeCount} registros de fuentes`
           : alternative === "objects"
             ? locale === "en"
-              ? `Browse ${alternativeCount} objects`
-              : `Ver ${alternativeCount} objetos`
+              ? `Browse ${alternativeCount} items`
+              : `Ver ${alternativeCount} ítems`
             : "";
     }
     syncControls();

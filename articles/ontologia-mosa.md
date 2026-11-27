@@ -24,7 +24,7 @@ La ontología, por tanto, también es una intervención narrativa: sus categorí
 
 En su primera etapa, el proyecto busca localizar y documentar las entidades culturales y ancestrales rapa nui que se encuentran fuera de la isla. La base de datos conecta catálogos dispersos, memorias comunitarias, investigaciones, documentos históricos y procesos de restitución y repatriación.
 
-Esta ontología ha sido desarrollada junto con nuestros <a href="/es/sobre/#team">colaboradores rapa nui</a>, quienes participan en la formulación de sus preguntas, conceptos, relaciones y protocolos.
+Esta ontología ha sido desarrollada junto con nuestros <a href="/es/sobre-mosa/#team">colaboradores rapa nui</a>, quienes participan en la formulación de sus preguntas, conceptos, relaciones y protocolos.
 
 La autoridad comunitaria no supone una voz indígena única ni homogénea. MoSA busca alojar posiciones diferentes y, en ocasiones, contradictorias, dentro de una historia, un territorio y un marco de relaciones compartidos.
 
@@ -46,9 +46,9 @@ Una misma entidad puede tener varios nombres, historias, relaciones e interpreta
 
 Pero reconocer esta pluralidad no significa tratar todas las perspectivas como equivalentes. MoSA hace visibles las asimetrías históricas entre quienes han tenido el poder de extraer, poseer, nombrar, clasificar, estudiar y exhibir, y quienes han sido separados de su patrimonio.
 
-La ontología permite que determinados conceptos definidos desde el conocimiento rapa nui tengan prioridad sobre las categorías museológicas cuando cambian fundamentalmente la identidad, las relaciones o el trato ético que una entidad merece. Un *moai*, por ejemplo, no puede reducirse a categorías como «escultura de piedra» u «objeto arqueológico» si el conocimiento rapa nui lo comprende desde una relación ancestral viva y el *mana* que porta. La categoría museológica se conserva como parte de la historia del registro, pero no gobierna la identidad de la entidad.
+MoSA puede destacar relatos y afirmaciones atribuidas al conocimiento rapa nui para orientar el primer encuentro con una entidad. Esta selección editorial no convierte una categoría en una verdad universal ni determina automáticamente su trato ético. Un *moai*, por ejemplo, no puede reducirse a categorías como «escultura de piedra» u «objeto arqueológico» si el conocimiento rapa nui lo comprende desde una relación ancestral viva y el *mana* que porta. La categoría museológica se conserva como parte de la historia del registro, pero no gobierna la identidad de la entidad.
 
-Esta prioridad se aplica a un conjunto limitado de conceptos, fundamentados en conocimiento explícitamente documentado junto con personas y autoridades de la comunidad de origen: los mismos que reúne nuestra página de <a href="/es/articulos/conceptos-rapa-nui/">conceptos rapa nui</a>.
+Nuestra página de conceptos reúne perspectivas para comprender estas relaciones; no constituye una clasificación obligatoria incorporada al sistema. Estas perspectivas se desarrollan en <a href="/es/articulos/conceptos-rapa-nui/">conceptos rapa nui</a>.
 
 ### 3. Los restos humanos son ancestros desplazados, no objetos de estudio
 
@@ -64,12 +64,12 @@ La extracción colonial produjo una separación de los pueblos colonizados con s
 
 Estas ausencias, y quienes las causaron, no forman parte de la información visible en los catálogos de los museos occidentales, dado que la única verdad visible suele ser la versión de quien se llevó el objeto y su propio entendimiento cultural de este.
 
-Tampoco todo conocimiento debe hacerse público. MoSA documenta informaciones contradictorias, fragmentos incompletos o datos sensibles. La ontología permite reconocer la existencia de información sensible, íntima, espiritual o restringida sin exponer su contenido; estos protocolos de acceso se definen junto con las comunidades vinculadas.
+Tampoco todo conocimiento debe hacerse público. La colección publicada contiene solo material destinado a publicación; el material privado se mantiene fuera de ella. El sistema actual no implementa permisos de acceso diferenciados ni reglas que determinen quién puede autorizar la publicación de conocimientos sensibles, íntimos, espirituales o restringidos. Definir e implementar esos protocolos junto con las comunidades vinculadas es un trabajo pendiente.
 
 ### 5. Una infraestructura para la restitución
 
-La base de datos permite localizar entidades, vincular registros dispersos, reconstruir procedencias, identificar instituciones responsables, documentar reclamaciones y reunir conocimientos útiles para procesos de restitución y repatriación.
+La colección permite reunir registros dispersos, relatos de procedencia, información atribuida sobre instituciones tenedoras y publicaciones sobre reclamaciones. Estos materiales pueden apoyar procesos de restitución y repatriación. El sistema actual no administra casos de restitución ni representa sus participantes, decisiones y acciones como registros estructurados.
 
-MoSA también puede interoperar con los catálogos de museos existentes sin adoptar sus categorías como verdad. Las clasificaciones externas se conservan como registros institucionales y pueden traducirse a otros estándares, pero sin borrar los conceptos, relaciones y estructuras de conocimiento de la comunidad de origen.
+MoSA conserva las clasificaciones de los catálogos de museos como afirmaciones atribuidas a sus fuentes, sin adoptarlas como verdad. Una futura traducción a otros estándares deberá preservar esta atribución y evitar borrar las perspectivas de las comunidades de origen.
 
 De esta manera, la ontología es una herramienta al servicio de las comunidades de origen: les devuelve la capacidad de nombrar, relacionar y decidir sobre su propio patrimonio, y pone esa capacidad al servicio de los procesos de reconexión y restitución que ellas mismas decidan emprender.

@@ -1,9 +1,10 @@
 ---
 import CatalogueCard from "../components/CatalogueCard.astro";
+import FeaturedItems from "../components/FeaturedItems.astro";
 import { getCopy } from "../content/content";
 import { catalogueHolders, catalogueItems } from "../data/catalogue";
 import { messages } from "../i18n/catalogues";
-import { type Locale, pagePath, publicSectionPath } from "../i18n/routes";
+import { type Locale, pagePath, publicRecordPath, publicSectionPath } from "../i18n/routes";
 import Layout from "../layouts/Layout.astro";
 
 interface Props { locale: Locale; defaultScope?: "all" | "sources"; }
@@ -29,6 +30,7 @@ const clientItems = items.map(({ image, details, ...item }) => ({ ...item, hasIm
       <p class="intro-text">{c.intro}</p>
       <a class="text-link intro-link" href="#more-information">{c.moreInformation} <span aria-hidden="true">↗</span></a>
     </header>
+    {defaultScope === "all" && <FeaturedItems locale={locale} />}
     <section class="container catalogue-section" aria-label={c.scope}>
       <div class="catalogue-navigation">
         <nav class="scope-nav" aria-label={c.scope}>
@@ -64,7 +66,10 @@ const clientItems = items.map(({ image, details, ...item }) => ({ ...item, hasIm
       <div class="load-more" data-catalogue-controls hidden><p class="auto-loading-note" data-auto-loading hidden>{c.autoLoading}</p><p data-shown></p><button type="button" class="button" data-more hidden>{c.more} <span aria-hidden="true">↓</span></button></div>
       <noscript><p>{c.noScript}</p></noscript>
     </section>
-    <section class="container section" id="more-information"><h2 class="eyebrow">{copy.passage12}</h2><div class="info-grid"><article class="info-card coral"><h3>{copy.passage13}</h3><p><Fragment set:html={copy.passage14} /></p></article><article class="info-card"><h3>{copy.passage15}</h3><p><Fragment set:html={copy.passage16} /></p></article></div></section>
+    <section class="container section" id="more-information"><h2 class="eyebrow">{copy.passage12}</h2><div class="info-grid"><article class="info-card coral"><h3>{copy.passage13}</h3><p><Fragment set:html={copy.passage14} /></p></article><article class="info-card"><h3>{copy.passage15}</h3><p><Fragment set:html={copy.passage16} /></p></article></div>
+      <p><a href={publicRecordPath("articles", "ontologia-mosa", locale)}>{locale === "en" ? "How MoSA approaches the collection (Spanish)" : "Otra forma de pensar los ancestros y artefactos robados"}</a></p>
+      <p><a href={publicRecordPath("articles", "conceptos-rapa-nui", locale)}>{locale === "en" ? "Rapa Nui concepts (Spanish)" : "Conceptos rapa nui"}</a></p>
+    </section>
     <script type="application/json" id="catalogue-data" set:html={JSON.stringify(clientItems).replaceAll("<", "\\u003c")} is:inline />
   </div>
 </Layout>

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type PresentationImage, resolveCollectionPresentation } from "./collection-presentation";
+import {
+  type PresentationImage,
+  resolveCollectionPresentation,
+  selectFeaturedItems,
+  validateEditorialPresentation,
+} from "./collection-presentation";
 
 const image = (sourceId: string, file: string, kind = "webpage") =>
   ({ image: { file }, source: { id: sourceId, kind } }) satisfies PresentationImage;
@@ -65,4 +70,61 @@ describe("collection presentation", () => {
       ),
     ).toThrow(/is not in that object's depicting gallery/);
   });
+});
+
+describe("editorial reading references", () => {
+  it("rejects broken featured and contextual destinations", () => {
+    expect(() =>
+      validateEditorialPresentation(
+        { contextualArticles: { essay: ["missing"] } },
+        ["item"],
+        ["essay"],
+      ),
+    ).toThrow("Unknown presentation item");
+    expect(() =>
+      validateEditorialPresentation(
+        { featuredItems: [{ objectId: "item", articleId: "missing" }] },
+        ["item"],
+        ["essay"],
+      ),
+    ).toThrow("Unknown presentation article");
+    expect(() =>
+      validateEditorialPresentation(
+        {
+          contextualArticles: { essay: ["item"] },
+          featuredItems: [{ objectId: "item", articleId: "essay" }],
+        },
+        ["item"],
+        ["essay"],
+      ),
+    ).not.toThrow();
+  });
+});
+
+it("features directly authored items once, preserving the editorial opening order", () => {
+  expect(
+    selectFeaturedItems(
+      [{ objectId: "opening", articleId: "context" }],
+      [
+        {
+          id: "b",
+          subjects: [
+            { type: "object", id: "next" },
+            { type: "source", id: "document" },
+          ],
+        },
+        {
+          id: "a",
+          subjects: [
+            { type: "object", id: "opening" },
+            { type: "object", id: "next" },
+          ],
+        },
+        { id: "general", subjects: [] },
+      ],
+    ),
+  ).toEqual([
+    { objectId: "opening", articleId: "context" },
+    { objectId: "next", articleId: "a" },
+  ]);
 });

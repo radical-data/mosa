@@ -70,6 +70,34 @@ describe("object detail template", () => {
     expect(html).toContain("Page 14");
   });
 
+  test.each(["en", "es"] as const)(
+    "places authored reading before claims in %s",
+    async (locale) => {
+      const container = await AstroContainer.create();
+      const articleRecord = {
+        ...record,
+        articles: [
+          {
+            id: "community-account",
+            title: "Community account",
+            author: "Named contributor",
+            language: "es-CL",
+            summary: "A contextual account.",
+          },
+        ],
+      } as CollectionRecord;
+      const html = await container.renderToString(ObjectDetail, {
+        props: { locale, record: articleRecord },
+      });
+      expect(html.indexOf('<section id="articles"')).toBeLessThan(
+        html.indexOf('<section id="foregrounded"'),
+      );
+      expect(html).toContain("Named contributor");
+      expect(html).toContain("Community account");
+      expect(html).toContain('lang="es-CL"');
+    },
+  );
+
   test("omits empty navigation and location sections", async () => {
     const emptyRecord: CollectionRecord = {
       ...record,

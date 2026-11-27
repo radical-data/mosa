@@ -75,8 +75,8 @@ collection filters.
 Source pages show bibliographic metadata, publishable representations, related
 objects and source relationships, attributed object claims with locators, and
 relevant articles. Object pages retain their established URLs and foregrounded
-accounts, images, origin and holding sections. Before the source accounts,
-“Articles about this object” / “Artículos sobre este objeto” introduces related
+accounts, images, origin and holding sections. At the top of each item page,
+“Writing and perspectives” / “Relatos y perspectivas” introduces related
 writing with its title, author when known, publication language and optional
 summary. The full prose appears on the standalone article page. Source pages
 and the article index use the same previews. Object pages link to source pages
@@ -84,7 +84,7 @@ and derive image galleries from explicit `depicts` relationships. Article
 pages retain their declared prose language and can concern multiple objects and
 sources or have no record subjects. Methodological notes and preservation captures are excluded from public rendering and search.
 
-The collection uses one shared catalogue with Everything, Objects, and Documents
+The collection uses one shared catalogue with Everything, Items, and Documents
 and images scopes. The source index routes open its Documents and images scope.
 Objects and sources remain separate records with their own detail pages.
 Kind labels and
@@ -171,8 +171,8 @@ image sources, then source ID and file determine the order. Cards and galleries
 use the same lead image. Do not create object-specific template branches.
 
 Object pages follow the hierarchy in [ADR 025](adrs/025-retain-competencies-in-the-git-collection.md).
-The shared template orders foregrounded perspectives, images, origin, reported
-holding, articles and complete source accounts. Empty sections are omitted.
+The shared template orders article previews, foregrounded perspectives, images,
+source-reported places, reported holding and complete source accounts. Empty sections are omitted.
 Foregrounding is explicitly MoSA's editorial selection, not a truth ranking.
 Claims selected for foregrounding are not repeated in the origin or holding
 summary, but remain in their complete source account. Image frames contain the
@@ -277,3 +277,29 @@ emails whenever the audience configuration or website copy changes. The route
 language localises the website form only; do not imply that it records a
 subscriber's preferred newsletter language unless Mailchimp is configured to
 capture and use that preference.
+
+## Featured items and contextual reading
+
+The Collection opens with the ordered item/article pairs from
+`featuredItems` in `src/content/collection-presentation.json`, followed by any
+other items directly linked as subjects of authored articles. Each item appears
+once; contextual reading alone does not automatically feature every related item. These sit outside
+the catalogue results and do not change its search, sorting or result counts.
+The source-only index does not show this feature. The collection information
+section links directly to the existing ontology and Rapa Nui concepts articles,
+with Spanish prose identified from the English interface.
+
+`contextualArticles` maps article IDs to explicit item IDs. It supplies broader
+reading on item pages without asserting that the article describes that particular
+item, changing its classification or copying claims. The initial selection covers
+items named as kavakava in the existing collection and items with explicit human-hair
+material evidence. New records need an editorial association; no runtime keyword
+rule assigns articles. Both contextual and featured references are checked at build.
+
+Use Items / Ítems in collection navigation. Preserve technical identifiers and
+source wording. Hoa Haka Nana Ia is the editorial display name; its established
+URL and attributed alternative names remain intact. Place headings identify source
+reports. The `found_at` label reads Recorded at / Registrado en; the underlying
+predicate and source wording remain intact, distinct from making, removal or
+current location. The San Pedro Nolasco record uses Ivi tupuna as its editorial
+name, with its authored account first; this adds no cultural-authority protocol.

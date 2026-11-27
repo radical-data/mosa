@@ -16,7 +16,11 @@ import {
   validateCollection,
   validateUniqueSourceArticleLinks,
 } from "./collection-model";
-import { resolveCollectionPresentation } from "./collection-presentation";
+import {
+  type CollectionPresentationConfig,
+  resolveCollectionPresentation,
+  validateEditorialPresentation,
+} from "./collection-presentation";
 import {
   getLocationProjection,
   getObjectAccounts,
@@ -120,6 +124,12 @@ const articles: ArticleEntry[] = Object.entries(articleModules).map(([file, modu
   return { ...metadata, Content: module.Content };
 });
 validateUniqueSourceArticleLinks(checked.sources, articles);
+const editorialPresentation: CollectionPresentationConfig = presentationConfig;
+validateEditorialPresentation(
+  editorialPresentation,
+  checked.objects.map((o) => o.id),
+  articles.map((a) => a.id),
+);
 
 export const collectionObjects = checked.objects;
 export const collectionSources = checked.sources;
@@ -196,8 +206,10 @@ export function getObjectRecord(objectId: string): CollectionRecord | undefined 
   if (!accounts) return undefined;
   const { object, sources: objectSources, claims } = accounts;
   const recordArticles = articles
-    .filter((entry) =>
-      entry.subjects?.some((subject) => subject.type === "object" && subject.id === objectId),
+    .filter(
+      (entry) =>
+        entry.subjects?.some((subject) => subject.type === "object" && subject.id === objectId) ||
+        editorialPresentation.contextualArticles?.[entry.id]?.includes(objectId),
     )
     .sort((a, b) => a.id.localeCompare(b.id));
   const recordImages = collectionPresentation.imagesByObjectId.get(objectId) ?? [];

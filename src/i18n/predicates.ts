@@ -7,7 +7,7 @@ const labels = {
   made_of: ["Material", "Material"],
   made_at: ["Made at", "Hecho en"],
   made_during: ["Made during", "Hecho durante"],
-  found_at: ["Found at", "Encontrado en"],
+  found_at: ["Recorded at", "Registrado en"],
   located_at: ["Reported location", "Ubicación informada"],
   held_by: ["Reported holder", "Custodia informada"],
   catalogue_number: ["Catalogue number", "Número de catálogo"],

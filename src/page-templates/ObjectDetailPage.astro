@@ -20,16 +20,16 @@ const t = locale === "en"
   ? {
       back: "Collection", navigation: "On this page", foregrounded: "Foregrounded perspectives",
       foregroundedNote: "MoSA selects these claims for prominence; this selection does not rank their truth.",
-      images: "Images", origin: "Origin and findspot", holding: "Reported holding and location",
+      images: "Images", origin: "Places reported by sources", holding: "Reported holding and location",
       holdingNote: "Sources may describe historical holdings or locations.",
-      articles: "Articles about this object", sources: "Source accounts",
+      articles: "Writing and perspectives", sources: "Source accounts",
     }
   : {
       back: "Colección", navigation: "En esta página", foregrounded: "Perspectivas destacadas",
       foregroundedNote: "MoSA selecciona estas afirmaciones para darles prominencia; esta selección no jerarquiza su veracidad.",
-      images: "Imágenes", origin: "Origen y lugar de hallazgo", holding: "Custodia y ubicación informadas",
+      images: "Imágenes", origin: "Lugares mencionados por las fuentes", holding: "Custodia y ubicación informadas",
       holdingNote: "Las fuentes pueden describir custodias o ubicaciones históricas.",
-      articles: "Artículos sobre este objeto", sources: "Relatos de las fuentes",
+      articles: "Relatos y perspectivas", sources: "Relatos de las fuentes",
     };
 const foregroundedIds = new Set(record.foregroundedClaims.map(({ source, claim }) => qualifyClaim(source.id, claim.id)));
 const originClaims = record.originClaims.filter(({ source, claim }) => !foregroundedIds.has(qualifyClaim(source.id, claim.id)));
@@ -51,14 +51,22 @@ const articles = [...record.articles].sort((a, b) => Number(b.language.startsWit
 
     {hasNavigation && <nav aria-label={t.navigation} class="object-navigation">
       <ul>
+        {articles.length > 0 && <li><a href="#articles">{t.articles}</a></li>}
         {record.foregroundedClaims.length > 0 && <li><a href="#foregrounded">{t.foregrounded}</a></li>}
         {record.images.length > 0 && <li><a href="#images">{t.images}</a></li>}
         {originClaims.length > 0 && <li><a href="#origin">{t.origin}</a></li>}
         {holdingClaims.length > 0 && <li><a href="#holding">{t.holding}</a></li>}
-        {articles.length > 0 && <li><a href="#articles">{t.articles}</a></li>}
         {record.sources.length > 0 && <li><a href="#sources">{t.sources}</a></li>}
       </ul>
     </nav>}
+
+    {articles.length > 0 && (
+      <section id="articles" aria-labelledby="articles-heading">
+        <h2 id="articles-heading">{t.articles}</h2>
+        {articles.map((article) => <ArticlePreview article={article} locale={locale} />)}
+      </section>
+    )}
+
 
     {record.foregroundedClaims.length > 0 && (
       <section id="foregrounded" aria-labelledby="foregrounded-heading">
@@ -90,12 +98,6 @@ const articles = [...record.articles].sort((a, b) => Number(b.language.startsWit
       </section>
     )}
 
-    {articles.length > 0 && (
-      <section id="articles" aria-labelledby="articles-heading">
-        <h2 id="articles-heading">{t.articles}</h2>
-        {articles.map((article) => <ArticlePreview article={article} locale={locale} />)}
-      </section>
-    )}
 
     {record.sources.length > 0 && (
       <section id="sources" aria-labelledby="sources-heading">

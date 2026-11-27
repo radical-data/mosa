@@ -53,17 +53,17 @@ const sourceURL = referenceURL(source.reference);
     {source.topics && <ul class="source-topic-list">{source.topics.map((topic) => <li>{topicLabels[topic]}</li>)}</ul>}
     {images.length > 0 && <section aria-labelledby="source-images"><h2 id="source-images">{locale === "en" ? "Images and other representations" : "Imágenes y otras representaciones"}</h2><div class="image-gallery">{images.map(({ image, asset }) => <figure><Image src={asset} alt={image.alt} lang={source.language} widths={[480, 960, 1440]} sizes="(max-width: 60rem) 100vw, 50vw" /><figcaption class="small">{image.caption && <span lang={source.language}>{image.caption}</span>}{image.credit && <span>{locale === "en" ? "Credit" : "Crédito"}: {image.credit}</span>}{image.rights && <span>{locale === "en" ? "Rights" : "Derechos"}: {image.rights}</span>}{image.originalUrl && <a href={image.originalUrl} rel="noreferrer">{locale === "en" ? "Original image" : "Imagen original"}</a>}</figcaption></figure>)}</div></section>}
     {depictingObjects.length > 0 && <section><h2>{locale === "en" ? "Depicts" : "Representa"}</h2><ul>{depictingObjects.map(({ id }) => <li><a href={publicRecordPath("objects", id, locale)}>{objectTitle(id)}</a></li>)}</ul></section>}
-    {relatedObjects.length > 0 && <section><h2>{locale === "en" ? "Related objects" : "Objetos relacionados"}</h2><ul>{relatedObjects.map((id) => <li><a href={publicRecordPath("objects", id, locale)}>{objectTitle(id)}</a></li>)}</ul></section>}
+    {relatedObjects.length > 0 && <section><h2>{locale === "en" ? "Related items" : "Ítems relacionados"}</h2><ul>{relatedObjects.map((id) => <li><a href={publicRecordPath("objects", id, locale)}>{objectTitle(id)}</a></li>)}</ul></section>}
     {(outgoing.length > 0 || incoming.length > 0) && <section><h2>{locale === "en" ? "Related sources" : "Fuentes relacionadas"}</h2><ul class="source-relations">{outgoing.map(({ source: target, type, locator }) => <li><span>{relationshipLabel[type]}: </span><a href={publicRecordPath("sources", target.id, locale)}>{target.title}</a>{locator && <span> — {locator}</span>}</li>)}{incoming.map(({ source: from, type, locator }) => <li><span>{incomingLabel(type)}: </span><a href={publicRecordPath("sources", from.id, locale)}>{from.title}</a>{locator && <span> — {locator}</span>}</li>)}</ul></section>}
     {claims.length > 0 && (
       <section>
-        <h2>{locale === "en" ? "Attributed object claims" : "Afirmaciones atribuidas sobre objetos"}</h2>
+        <h2>{locale === "en" ? "Attributed claims about items" : "Afirmaciones atribuidas sobre ítems"}</h2>
         <ul class="source-claims">
           {claims.map(({ claim }) => (
             <li>
               <ClaimStatement claim={claim} language={source.language} locale={locale} />
               <a href={publicRecordPath("objects", claim.objectId, locale)}>
-                {locale === "en" ? "View object" : "Ver objeto"}: {objectTitle(claim.objectId)}
+                {locale === "en" ? "View item" : "Ver ítem"}: {objectTitle(claim.objectId)}
               </a>
             </li>
           ))}

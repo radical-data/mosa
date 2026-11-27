@@ -9,7 +9,7 @@ const t = messages(locale);
 <nav class="collection-subnav" aria-label={t.collectionSubnavigation}>
   <a href={pagePath("collection", locale)}>{locale === "en" ? "Everything" : "Todo"}</a>
   <a href={`${pagePath("collection", locale)}?scope=objects`} aria-current={active === "objects" ? "page" : undefined}>
-    {locale === "en" ? "Objects" : "Objetos"}
+    {locale === "en" ? "Items" : "Ítems"}
   </a>
   <a href={publicSectionPath("sources", locale)} aria-current={active === "sources" ? "page" : undefined}>
     {t.documentsImages}
